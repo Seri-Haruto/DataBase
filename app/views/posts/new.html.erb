@@ -1,0 +1,76 @@
+<div class="max-w-2xl">
+  <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+    <h1 class="text-2xl font-semibold tracking-tight">新規課題投稿</h1>
+    <p class="mt-1 text-sm text-slate-500">
+      課題内容・PDF・期限・進捗をまとめて共有しましょう。
+    </p>
+
+    <% if @post.errors.any? %>
+      <div class="mt-4 rounded-xl border border-rose-200 bg-rose-50 p-4 text-rose-900">
+        <ul class="list-disc pl-5 text-sm">
+          <% @post.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <%= form_with model: @post, local: true, multipart: true do |f| %>
+      <div class="mt-6 grid gap-4">
+        <div>
+          <%= f.label :title, "タイトル", class: "text-sm font-medium" %>
+          <%= f.text_field :title, class: "mt-2 w-full rounded-xl border px-4 py-2 text-sm" %>
+        </div>
+
+        <div>
+          <%= f.label :description, "課題概要", class: "text-sm font-medium" %>
+          <%= f.text_area :description, rows: 6,
+                class: "mt-2 w-full rounded-xl border px-4 py-2 text-sm" %>
+        </div>
+
+        <div>
+          <label class="text-sm font-medium">タグ（カンマ区切り）</label>
+          <input type="text" name="post[tag_names]"
+                 placeholder="例: Ruby, DB, Rails"
+                 class="mt-2 w-full rounded-xl border px-4 py-2 text-sm">
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-3">
+          <div>
+            <%= f.label :due_on, "期日", class: "text-sm font-medium" %>
+            <%= f.date_field :due_on,
+                  class: "mt-2 w-full rounded-xl border px-4 py-2 text-sm" %>
+          </div>
+
+          <div>
+            <%= f.label :difficulty, "難易度", class: "text-sm font-medium" %>
+            <%= f.select :difficulty,
+                  [["かんたん", :easy], ["ふつう", :normal], ["むずかしい", :hard], ["鬼", :expert]],
+                  {},
+                  class: "mt-2 w-full rounded-xl border px-4 py-2 text-sm" %>
+          </div>
+
+          <div>
+            <%= f.label :status, "進捗状況", class: "text-sm font-medium" %>
+            <%= f.select :status,
+                  [["進行中", :in_progress], ["完了", :done]],
+                  {},
+                  class: "mt-2 w-full rounded-xl border px-4 py-2 text-sm" %>
+          </div>
+        </div>
+
+        <div>
+          <%= f.label :pdf, "PDF資料", class: "text-sm font-medium" %>
+          <%= f.file_field :pdf, accept: "application/pdf",
+                class: "mt-2 block w-full text-sm" %>
+        </div>
+
+        <div class="flex items-center gap-3 pt-2">
+          <%= f.submit "投稿する",
+                class: "rounded-xl bg-slate-900 px-5 py-2 text-sm font-medium text-white" %>
+          <%= link_to "一覧へ戻る", posts_path, class: "text-sm text-slate-600" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

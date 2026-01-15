@@ -1,0 +1,40 @@
+<div class="mx-auto max-w-md rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+  <h1 class="text-2xl font-semibold tracking-tight">新規登録</h1>
+
+  <% if @user&.errors&.any? %>
+    <div class="mt-4 rounded-xl border border-rose-200 bg-rose-50 p-4 text-rose-900">
+      <ul class="list-disc pl-5 text-sm">
+        <% @user.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%= form_with model: @user, url: signup_path, local: true do |f| %>
+    <div class="mt-5 grid gap-4">
+      <div>
+        <%= f.label :name, "名前", class: "text-sm font-medium" %>
+        <%= f.text_field :name, class: "mt-2 w-full rounded-xl border border-slate-200 px-4 py-2 text-sm" %>
+      </div>
+
+      <div>
+        <%= f.label :email, "メール", class: "text-sm font-medium" %>
+        <%= f.email_field :email, class: "mt-2 w-full rounded-xl border border-slate-200 px-4 py-2 text-sm" %>
+      </div>
+
+      <div>
+        <%= f.label :password, "パスワード", class: "text-sm font-medium" %>
+        <%= f.password_field :password, class: "mt-2 w-full rounded-xl border border-slate-200 px-4 py-2 text-sm" %>
+      </div>
+
+      <div>
+        <%= f.label :password_confirmation, "パスワード確認", class: "text-sm font-medium" %>
+        <%= f.password_field :password_confirmation, class: "mt-2 w-full rounded-xl border border-slate-200 px-4 py-2 text-sm" %>
+      </div>
+
+      <%= f.submit "登録する", class: "rounded-xl bg-slate-900 px-4 py-2 text-sm font-medium text-white" %>
+      <%= link_to "ログインはこちら", login_path, class: "text-sm text-slate-600" %>
+    </div>
+  <% end %>
+</div>
